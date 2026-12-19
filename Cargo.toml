@@ -1,37 +1,30 @@
-# Auto-generated from "Cargo.yml"
-[build-dependencies]
-rustc_version = "^0.4"
+# Generated from Cargo.yml by the cargo-yml plugin. Do not edit by hand: change Cargo.yml instead.
 
-[dependencies]
-[dependencies.futures-sink]
-default-features = false
-features = ["std"]
-version = "^0.3"
+[package]
+version = "0.2.0"
+name = "thespis"
+edition = "2021"
+resolver = "2"
+authors = ["Naja Melan <najamelan@autistici.org>"]
+description = "The interface of the thespis actor model (contains only traits)."
+license = "Unlicense"
+homepage = "https://github.com/thespis-rs/thespis_iface"
+repository = "https://github.com/thespis-rs/thespis_iface"
+documentation = "https://docs.rs/thespis"
+readme = "README.md"
+keywords = ["async", "futures", "actor", "thespis"]
+categories = ["asynchronous", "concurrency"]
 
-[dependencies.thespis_derive]
-optional = true
-version = "^0.1"
+[package.metadata.docs.rs]
+all-features = true
 
 [features]
 default = ["derive"]
 derive = ["thespis_derive"]
 
-[package]
-authors = ["Naja Melan <najamelan@autistici.org>"]
-categories = ["asynchronous", "concurrency"]
-description = "The interface of the thespis actor model (contains only traits)."
-documentation = "https://docs.rs/thespis"
-edition = "2021"
-homepage = "https://github.com/thespis-rs/thespis_iface"
-keywords = ["async", "futures", "actor", "thespis"]
-license = "Unlicense"
-name = "thespis"
-readme = "README.md"
-repository = "https://github.com/thespis-rs/thespis_iface"
-resolver = "2"
-version = "0.2.0"
+[dependencies]
+futures-sink = { version = "0.3", features = ["std"], default-features = false }
+thespis_derive = { version = "0.1", optional = true }
 
-[package.metadata]
-[package.metadata.docs]
-[package.metadata.docs.rs]
-all-features = true
+[build-dependencies]
+rustc_version = "0.4"

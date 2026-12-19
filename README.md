@@ -38,11 +38,11 @@ To get started with _thespis_, please check out the [guide level documentation](
 With [cargo add](https://github.com/killercup/cargo-edit):
 `cargo add thespis`
 
-With [cargo yaml](https://gitlab.com/storedbox/cargo-yaml):
+With [cargo yml](https://github.com/najamelan/cargo-yml):
 ```yaml
 dependencies:
 
-   thespis: ^0.2
+   thespis: 0.2
 ```
 
 In Cargo.toml:

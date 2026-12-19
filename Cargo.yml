@@ -27,8 +27,8 @@ package:
   #
   version       : 0.2.0
   name          : thespis
-  edition       : '2021'
-  resolver      : '2'
+  edition       : 2021
+  resolver      : 2
   authors       : [ Naja Melan <najamelan@autistici.org> ]
   description   : The interface of the thespis actor model (contains only traits).
   license       : Unlicense
@@ -53,11 +53,11 @@ features:
 
 dependencies:
 
-  futures-sink   : { version: ^0.3, features: [std], default-features: false }
-  thespis_derive : { version: ^0.1, optional: true }
+  futures-sink   : { version: 0.3, features: [std], default-features: false }
+  thespis_derive : { version: 0.1, optional: true }
 
 
 build-dependencies:
 
-  rustc_version: ^0.4
+  rustc_version: 0.4
 
