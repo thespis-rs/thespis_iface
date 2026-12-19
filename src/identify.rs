@@ -4,9 +4,9 @@ use crate::{ import::* };
 /// Interface for uniquely identifying actors. Mainly useful for logging and debugging.
 ///
 /// This is separate from [`Address`] because an [`Address`] implementer might want
-/// to show id/name in a Debug impl, but Address<M> will only be available for specific
+/// to show id/name in a Debug impl, but `Address<M>` will only be available for specific
 /// `M` for which the actor implements Handler. `M` is the generic message type. That causes issues.
-/// This trait allows for identity information to available in places where no M is available.
+/// This trait allows for identity information to be available in places where no `M` is available.
 ///
 /// [`Address`]: crate::Address
 //

@@ -31,7 +31,6 @@ package:
   authors       : [ Naja Melan <najamelan@autistici.org> ]
   description   : The interface of the thespis actor model (contains only traits).
   license       : Unlicense
-  homepage      : https://github.com/thespis-rs/thespis_iface
   repository    : https://github.com/thespis-rs/thespis_iface
   documentation : https://docs.rs/thespis
   readme        : README.md

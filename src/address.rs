@@ -32,8 +32,6 @@ pub trait Address<M>: Identify
 	/// Note that all types implementing `Address` also implement Sink if you want to throw a message
 	/// in a bottle. See the trait documentation for more information on the `send` method.
 	//
-	#[ must_use = "Futures do nothing unless polled" ]
-	//
 	fn call( &mut self, msg: M ) -> Return< '_, Result< <M as Message>::Return, <Self as Sink<M>>::Error > >;
 
 
@@ -60,8 +58,6 @@ impl<M, T> Address<M> for Box<T>
 	      <T as Sink<M>>::Error: std::error::Error + Send + Sync + 'static ,
 
 {
-	#[ must_use = "Futures do nothing unless polled" ]
-	//
 	fn call( &mut self, msg: M ) -> Return< '_, Result< <M as Message>::Return, <T as Sink<M>>::Error > >
 	{
 		(**self).call(msg)
@@ -86,8 +82,6 @@ impl<M, T> Address<M> for &mut T
 	      <T as Sink<M>>::Error: std::error::Error + Send + Sync + 'static ,
 
 {
-	#[ must_use = "Futures do nothing unless polled" ]
-	//
 	fn call( &mut self, msg: M ) -> Return< '_, Result< <M as Message>::Return, <T as Sink<M>>::Error > >
 	{
 		(**self).call(msg)
