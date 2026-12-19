@@ -1,7 +1,7 @@
 # thespis
 
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
-[![Build Status](https://api.travis-ci.org/najamelan/thespis.svg?branch=release)](https://travis-ci.org/najamelan/thespis)
+[![Build Status](https://github.com/thespis-rs/thespis_iface/workflows/ci/badge.svg?branch=release)](https://github.com/thespis-rs/thespis_iface/actions)
 [![Docs](https://docs.rs/thespis/badge.svg)](https://docs.rs/thespis)
 [![crates.io](https://img.shields.io/crates/v/thespis.svg)](https://crates.io/crates/thespis)
 
@@ -10,7 +10,7 @@
 
 The interface of the thespis actor model (contains only traits). This defines the expected behavior for Addresses that can send to Actors, as well as the [`Handler`] trait and the [`Message`] trait.
 
-There used to be a `Mailbox` trait, but it turns out that the mailbox is not depended on by any of the other components, so it's iplementation can be freely changed without requiring an interface.
+There used to be a `Mailbox` trait, but it turns out that the mailbox is not depended on by any of the other components, so its implementation can be freely changed without requiring an interface.
 
 The purpose for the split between interface and implementation is 2-fold:
 1. Libraries can expose an actor based interface without having to depend on an implementation. Consumers can then choose any implementation they want and everything will remain inter-operable.
@@ -61,7 +61,7 @@ Please check out the [changelog](https://github.com/thespis-rs/thespis_iface/blo
 
 This crate has few dependencies. Cargo will automatically handle it's dependencies for you. Check [`Cargo.yml`](https://github.com/thespis-rs/thespis_iface/blob/release/Cargo.yml) for the list of dependencies.
 
-There is one optional feature, `derive`, enabled by default which adds proc macros for deriving the `Message` trait as well as removing some boilerplate when implementing `Handler`.
+There is one optional feature, `derive`, enabled by default, which adds a derive macro for the `Actor` trait and the `async_fn` and `async_fn_local` attribute macros, which remove some boilerplate when implementing `Handler`.
 
 
 ### Security
@@ -80,7 +80,7 @@ API documentation can be found on [docs.rs](https://docs.rs/thespis).
 
 ## Contributing
 
-Please check out the [contribution guidelines](https://github.com/thespis-rs/thespis/blob/release/CONTRIBUTING.md).
+Please check out the [contribution guidelines](https://github.com/thespis-rs/thespis_iface/blob/release/CONTRIBUTING.md).
 
 
 ### Testing
