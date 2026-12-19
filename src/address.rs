@@ -1,4 +1,5 @@
-use crate :: { *, import::* };
+use crate::{ import::*, * };
+
 
 
 /// Behavior representing the capability of delivering a message to an actor's mailbox.
@@ -19,9 +20,9 @@ use crate :: { *, import::* };
 //
 pub trait Address<M>: Identify
 
-where Self: Sink<M> + fmt::Debug + Unpin + Send                           ,
-      M   : Message                                                       ,
-      <Self as Sink<M>>::Error: std::error::Error + Send + Sync + 'static ,
+	where Self: Sink<M> + fmt::Debug + Unpin + Send                           ,
+	      M   : Message                                                       ,
+	      <Self as Sink<M>>::Error: std::error::Error + Send + Sync + 'static ,
 
 {
 	/// Call an actor and receive the result of the call. This is a two-way operation. Calling with
@@ -33,40 +34,43 @@ where Self: Sink<M> + fmt::Debug + Unpin + Send                           ,
 	//
 	#[ must_use = "Futures do nothing unless polled" ]
 	//
-	fn call( &mut self, msg: M ) -> Return<'_, Result< <M as Message>::Return, <Self as Sink<M> >::Error >>;
+	fn call( &mut self, msg: M ) -> Return< '_, Result< <M as Message>::Return, <Self as Sink<M>>::Error > >;
+
 
 	/// Get a clone of this address as a `Box<Address<M>>`.
 	//
-	fn clone_box( &self ) -> BoxAddress<M, <Self as Sink<M> >::Error>;
+	fn clone_box( &self ) -> BoxAddress< M, <Self as Sink<M>>::Error >;
+
 
 	/// Upcast `&self` to `&dyn Address`.
 	//
-	fn as_address( &self ) -> &dyn Address<M, Error = <Self as Sink<M> >::Error>
-
-		where Self: Sized,
+	fn as_address( &self ) -> &dyn Address< M, Error = <Self as Sink<M>>::Error > where Self: Sized
 	{
 		self
 	}
 }
 
 
+
 impl<M, T> Address<M> for Box<T>
 
-	where  M: Message                                                      ,
-	       T: Address<M> + Identify + ?Sized                               ,
-	       T: Sink<M> + fmt::Debug + Unpin + Send                          ,
+	where M: Message                                                       ,
+	      T: Address<M> + Identify + ?Sized                                ,
+	      T: Sink<M> + fmt::Debug + Unpin + Send                           ,
 	      <T as Sink<M>>::Error: std::error::Error + Send + Sync + 'static ,
+
 {
 	#[ must_use = "Futures do nothing unless polled" ]
 	//
-	fn call( &mut self, msg: M ) -> Return<'_, Result< <M as Message>::Return, <T as Sink<M> >::Error >>
+	fn call( &mut self, msg: M ) -> Return< '_, Result< <M as Message>::Return, <T as Sink<M>>::Error > >
 	{
-		(**self).call( msg )
+		(**self).call(msg)
 	}
+
 
 	/// Get a clone of this address as a `Box<Address<M>>`.
 	//
-	fn clone_box( &self ) -> BoxAddress<M, <T as Sink<M> >::Error>
+	fn clone_box( &self ) -> BoxAddress< M, <T as Sink<M>>::Error >
 	{
 		(**self).clone_box()
 	}
@@ -76,21 +80,23 @@ impl<M, T> Address<M> for Box<T>
 
 impl<M, T> Address<M> for &mut T
 
-	where  M: Message                                                      ,
-	       T: Address<M> + Identify + ?Sized                               ,
-	       T: Sink<M> + fmt::Debug + Unpin + Send                          ,
+	where M: Message                                                       ,
+	      T: Address<M> + Identify + ?Sized                                ,
+	      T: Sink<M> + fmt::Debug + Unpin + Send                           ,
 	      <T as Sink<M>>::Error: std::error::Error + Send + Sync + 'static ,
+
 {
 	#[ must_use = "Futures do nothing unless polled" ]
 	//
-	fn call( &mut self, msg: M ) -> Return<'_, Result< <M as Message>::Return, <T as Sink<M> >::Error >>
+	fn call( &mut self, msg: M ) -> Return< '_, Result< <M as Message>::Return, <T as Sink<M>>::Error > >
 	{
-		(**self).call( msg )
+		(**self).call(msg)
 	}
+
 
 	/// Get a clone of this address as a `Box<Address<M>>`.
 	//
-	fn clone_box( &self ) -> BoxAddress<M, <T as Sink<M> >::Error>
+	fn clone_box( &self ) -> BoxAddress< M, <T as Sink<M>>::Error >
 	{
 		(**self).clone_box()
 	}
