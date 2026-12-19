@@ -3,8 +3,7 @@
 [package]
 version = "0.2.0"
 name = "thespis"
-edition = "2021"
-resolver = "2"
+edition = "2024"
 authors = ["Naja Melan <najamelan@autistici.org>"]
 description = "The interface of the thespis actor model (contains only traits)."
 license = "Unlicense"
