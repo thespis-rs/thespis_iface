@@ -4,12 +4,13 @@ package:
   #
   # - last check for all TODO, FIXME, expect, unwrap.
   # - recheck log statements (informative, none left that were just for development, ...)
-  # - `cargo +nightly doc --all-features --no-deps --open` and re-read and final polish of documentation.
+  # - `cargo +nightly doc --no-deps --all-features --open` and re-read and final polish of documentation.
   #
   # - Update CHANGELOG.md.
   # - Update version numbers in Cargo.yml, Cargo.toml, install section of readme.
   #
-  # - `cargo clippy --tests --examples --benches --all-features`
+  # - `caf` (format with the structural rustfmt fork, see CONTRIBUTING.md) and review the diff.
+  # - `touch **.rs && cargo +nightly clippy --tests --examples --benches --all-features`
   # - `cargo update`
   # - `cargo outdated --root-deps-only`
   # - `cargo +nightly udeps --all-targets --all-features`
@@ -18,7 +19,7 @@ package:
   # - 'cargo test --all-targets --all-features'
   #
   # - push dev and verify CI result
-  # - `cargo test` on dependent crates
+  # - `cargo test` on dependent crates: the tests and examples of thespis_impl test the traits.
   #
   # - cargo publish
   # - `git checkout release && git merge dev --no-ff`
